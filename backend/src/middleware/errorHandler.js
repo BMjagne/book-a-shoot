@@ -5,11 +5,11 @@ export const notFound = (req, res) => {
 };
 
 export const errorHandler = (err, req, res, next) => {
-  if (err instanceof multer.MulterError) {
-    return res.status(400).json({ message: err.message });
-  }
-
-  if (err.message === "Only image files are allowed") {
+  if (
+    err instanceof multer.MulterError ||
+    err.message === "Only image files are allowed"
+  ) 
+    {
     return res.status(400).json({ message: err.message });
   }
 
