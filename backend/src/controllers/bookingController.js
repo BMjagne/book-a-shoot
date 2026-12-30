@@ -175,7 +175,7 @@ export const cancelBooking = async (req, res, next) => {
     next(err);
   }
 };
-
+ 
 // Admin marks a booking as completed
 export const completeBooking = async (req, res, next) => {
   try {
@@ -185,6 +185,12 @@ export const completeBooking = async (req, res, next) => {
       return res
         .status(400)
         .json({ message: "Cannot complete a cancelled booking" });
+    }
+
+    if (booking.status === "pending") {
+      return res
+        .status(400)
+        .json({message: "Pending bookings cannot be completed. Confirm booking first",});
     }
 
     booking.status = "completed";
